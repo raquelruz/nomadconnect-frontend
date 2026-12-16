@@ -22,7 +22,7 @@ const formatPrice = (price) => {
 	return value === 0 ? "Gratis" : `${value} €`;
 };
 
-export const ActivityCard = ({ activity, refreshDay, isOwner, onEdit }) => {
+export const ActivityCard = ({ activity, refreshDay, isOwner, currentUserId, onEdit }) => {
 	const { deleteActivity, loading } = useActivityActions({ activity, refreshDay });
 
 	const [viewerOpen, setViewerOpen] = useState(false);
@@ -32,6 +32,8 @@ export const ActivityCard = ({ activity, refreshDay, isOwner, onEdit }) => {
 	const images = activity.images || [];
 	const time = formatTime(activity.time);
 	const price = formatPrice(activity.price);
+
+	const canManage = isOwner || activity.createdBy?.id === currentUserId;
 
 	const openViewer = (index) => {
 		setCurrentImage(index);
@@ -76,10 +78,14 @@ export const ActivityCard = ({ activity, refreshDay, isOwner, onEdit }) => {
 							</div>
 
 							<h4 className="mt-0.5 truncate text-lg font-bold text-text-primary">{activity.title}</h4>
+
+							{activity.createdBy?.username && (
+								<p className="mt-0.5 text-xs text-slate-400">Creada por {activity.createdBy.username}</p>
+							)}
 						</div>
 
 						<ActivityActions
-							isOwner={isOwner}
+							canManage={canManage}
 							onEdit={onEdit}
 							onDelete={() => setConfirmOpen(true)}
 							deleting={loading}

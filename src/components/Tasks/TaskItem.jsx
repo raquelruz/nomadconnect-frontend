@@ -54,9 +54,15 @@ export const TaskItem = ({ task, canManage, toggleTask, editTask, deleteTask }) 
 					</button>
 				</div>
 			) : (
-				<p className={`flex-1 text-sm ${task.isCompleted ? "text-text-primary/40 line-through" : "text-text-primary"}`}>
-					{task.title}
-				</p>
+				<div className="min-w-0 flex-1">
+					<p className={`text-sm ${task.isCompleted ? "text-text-primary/40 line-through" : "text-text-primary"}`}>
+						{task.title}
+					</p>
+
+					{task.createdBy?.username && (
+						<p className="mt-0.5 text-xs text-text-primary/35">Creada por {task.createdBy.username}</p>
+					)}
+				</div>
 			)}
 
 			{!editing && task.assignedTo && <UserAvatar user={task.assignedTo} size="sm" />}

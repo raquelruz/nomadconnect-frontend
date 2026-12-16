@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pencil, Check, X } from "lucide-react";
 import { useUpdateProfileField } from "../../hooks/Profile/useUpdateProfileField";
 
-export const EditableAccountField = ({ profile, field, label, icon: Icon, onUpdated }) => {
+export const EditableAccountField = ({ profile, field, label, icon: Icon, readOnly = false, onUpdated }) => {
 	const [editing, setEditing] = useState(false);
 	const [draft, setDraft] = useState(profile[field] || "");
 	const { updateField, saving, error: fieldError } = useUpdateProfileField(profile, onUpdated);
@@ -33,13 +33,15 @@ export const EditableAccountField = ({ profile, field, label, icon: Icon, onUpda
 					<div className="mt-1 flex items-center justify-between gap-3">
 						<p className="truncate text-sm font-medium text-text-primary">{profile[field] || "—"}</p>
 
-						<button
-							onClick={() => setEditing(true)}
-							title={`Editar ${label.toLowerCase()}`}
-							className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-secondary text-text-muted transition hover:bg-primary-500/10 hover:text-primary-400"
-						>
-							<Pencil size={14} />
-						</button>
+						{!readOnly && (
+							<button
+								onClick={() => setEditing(true)}
+								title={`Editar ${label.toLowerCase()}`}
+								className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-secondary text-text-muted transition hover:bg-primary-500/10 hover:text-primary-400"
+							>
+								<Pencil size={14} />
+							</button>
+						)}
 					</div>
 				)}
 

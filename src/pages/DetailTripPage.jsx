@@ -188,6 +188,8 @@ export const DetailTripPage = () => {
 							itinerary={selectedItinerary}
 							selectedDay={selectedDay}
 							isOwner={isOwner}
+							canAddActivity={canAccessPlanner}
+							currentUserId={user?.id}
 							refreshTrip={getTrip}
 							tripImage={trip.image}
 							tripLocation={`${trip.city}, ${trip.country}`}
@@ -197,7 +199,6 @@ export const DetailTripPage = () => {
 
 					<section>
 						<TaskChecklist trip={trip} user={user} isOwner={isOwner} />
-
 					</section>
 
 					<CommentsSection trip={trip} user={user} />
