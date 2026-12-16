@@ -8,7 +8,7 @@ import { ChangePasswordCard } from "../components/Settings/ChangePasswordCard";
 
 const FIELDS = [
 	{ field: "username", label: "Usuario", icon: AtSign },
-	{ field: "email", label: "Email", icon: Mail },
+	{ field: "email", label: "Email", icon: Mail, readOnly: true },
 	{ field: "name", label: "Nombre", icon: User },
 	{ field: "surname", label: "Apellido", icon: UserRound },
 ];
@@ -18,7 +18,7 @@ export const SettingsPage = () => {
 	const { profile, setProfile, loading, error } = useProfile(tokenUser?.id);
 
 	if (loading) {
-		return <Loading message="Cargando ajustes..."/>;
+		return <Loading message="Cargando ajustes..." />;
 	}
 
 	if (error) {
@@ -70,13 +70,14 @@ export const SettingsPage = () => {
 				</div>
 
 				<dl className="divide-y divide-border">
-					{FIELDS.map(({ field, label, icon }) => (
+					{FIELDS.map(({ field, label, icon, readOnly }) => (
 						<EditableAccountField
 							key={field}
 							profile={profile}
 							field={field}
 							label={label}
 							icon={icon}
+							readOnly={readOnly}
 							onUpdated={setProfile}
 						/>
 					))}

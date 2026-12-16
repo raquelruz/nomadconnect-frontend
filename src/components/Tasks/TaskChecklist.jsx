@@ -45,7 +45,10 @@ export const TaskChecklist = ({ trip, user, isOwner }) => {
 
 			{tasks.length > 0 && (
 				<div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-text-primary/10">
-					<div className="h-full rounded-full bg-primary-600 transition-all" style={{ width: `${progress}%` }} />
+					<div
+						className="h-full rounded-full bg-primary-600 transition-all"
+						style={{ width: `${progress}%` }}
+					/>
 				</div>
 			)}
 
@@ -97,7 +100,7 @@ export const TaskChecklist = ({ trip, user, isOwner }) => {
 						<TaskItem
 							key={task.id}
 							task={task}
-							canManage={isOwner}
+							canManage={isOwner || task.createdBy?.id === user?.id}
 							toggleTask={toggleTask}
 							editTask={editTask}
 							deleteTask={deleteTask}
