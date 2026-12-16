@@ -17,8 +17,8 @@ const VARIANTS = {
 	},
 };
 
-export const ActivityActions = ({ isOwner, onEdit, onDelete, deleting = false, variant = "detail" }) => {
-	if (!isOwner) return null;
+export const ActivityActions = ({ canManage, onEdit, onDelete, deleting = false, variant = "detail" }) => {
+	if (!canManage) return null;
 
 	const styles = VARIANTS[variant];
 

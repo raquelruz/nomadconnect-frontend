@@ -10,7 +10,7 @@ export const useUpdateProfileField = (profile, onUpdated) => {
 		setError(null);
 
 		return api
-			.put(`/users/${profile.id}`, { ...profile, [field]: value })
+			.put(`/users/${profile.id}`, { [field]: value })
 			.then((response) => {
 				onUpdated(response.data);
 				return response.data;

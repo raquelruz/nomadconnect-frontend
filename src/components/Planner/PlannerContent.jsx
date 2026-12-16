@@ -8,7 +8,15 @@ import { ModalOverlay } from "../ui/ModalOverlay";
 import { ConfirmModal } from "../ui/ConfirmModal";
 import { useDayActions } from "../../hooks/Days/useDayActions";
 
-export const PlannerContent = ({ itinerary, selectedDay, isOwner, refreshTrip, onCreateDay }) => {
+export const PlannerContent = ({
+	itinerary,
+	selectedDay,
+	isOwner,
+	canAddActivity,
+	currentUserId,
+	refreshTrip,
+	onCreateDay,
+}) => {
 	const [showEditDay, setShowEditDay] = useState(false);
 	const [showCreateActivity, setShowCreateActivity] = useState(false);
 	const [editingActivity, setEditingActivity] = useState(null);
@@ -64,6 +72,8 @@ export const PlannerContent = ({ itinerary, selectedDay, isOwner, refreshTrip, o
 			<DayView
 				day={selectedDay}
 				isOwner={isOwner}
+				canAddActivity={canAddActivity}
+				currentUserId={currentUserId}
 				refreshDay={refreshTrip}
 				onEdit={() => setShowEditDay(true)}
 				onDelete={() => setConfirmDeleteDay(true)}
